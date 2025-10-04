@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Encounter</title>
+    <link rel="stylesheet" href="church.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">   
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                   <img src="c:\Users\ELVIS\OneDrive\الصور\1610704408662.jpeg" alt="Your Logo" class="logo">  
+                    <h1>Encounter Rhema Ministries</h1>
+                </div>
+                <h3>FINICIAL SUMMARY</h3>
+                <div class="header-stats">
+                    <div class="stat-item">
+                        <span class="stat-label">Total Income</span>
+                        <span class="stat-value income" id="totalIncome">$0.00</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Total Expenses</span>
+                        <span class="stat-value expense" id="totalExpenses">$0.00</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Net Balance</span>
+                        <span class="stat-value balance" id="netBalance">$0.00</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container">
+            <!-- Input Section -->
+            <section class="input-section">
+                <div class="input-tabs">
+                    <button class="tab-btn active" data-tab="income">
+                        <i class="fas fa-plus-circle"></i>
+                        Add Income
+                    </button>
+                    <button class="tab-btn" data-tab="expense">
+                        <i class="fas fa-minus-circle"></i>
+                        Add Expense
+                    </button>
+                </div>
+  
+                <!-- Income Form -->
+                <div class="form-container active" id="incomeForm">
+                    <h2><i class="fas fa-hand-holding-heart"></i> Daily Income Entry</h2>
+                    <form id="incomeEntryForm">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="incomeDate">Date</label>
+                                <input type="date" id="incomeDate" name="date" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="incomeAmount">Amount ($)</label>
+                                <input type="number" id="incomeAmount" name="amount" step="0.01" min="0" placeholder="0.00" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="incomeSource">Source</label>
+                            <select id="incomeSource" name="source" required>
+                                <option value="">Select Source</option>
+                                <option value="Sunday Offering">Sunday Offering</option>
+                                <option value="Tithes">Tithes</option>
+                                <option value="Special Donations">Special Donations</option>
+                                <option value="Fundraising">Fundraising</option>
+                                <option value="Building Fund">Building Fund</option>
+                                <option value="Mission Fund">Mission Fund</option>
+                                <option value="Youth Ministry">Youth Ministry</option>
+                                <option value="Women's Ministry">Women's Ministry</option>
+                                <option value="Men's Ministry">Men's Ministry</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="incomeDescription">Description (Optional)</label>
+                            <textarea id="incomeDescription" name="description" placeholder="Additional details about this income..."></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-plus"></i> Add Income
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Expense Form -->
+                <div class="form-container" id="expenseForm">
+                    <h2><i class="fas fa-receipt"></i> Daily Expense Entry</h2>
+                    <form id="expenseEntryForm">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="expenseDate">Date</label>
+                                <input type="date" id="expenseDate" name="date" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="expenseAmount">Amount ($)</label>
+                                <input type="number" id="expenseAmount" name="amount" step="0.01" min="0" placeholder="0.00" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="expenseCategory">Category</label>
+                            <select id="expenseCategory" name="category" required>
+                                <option value="">Select Category</option>
+                                <option value="Utilities">Utilities (Electric, Water, Gas)</option>
+                                <option value="Maintenance">Building Maintenance</option>
+                                <option value="Supplies">Office & Church Supplies</option>
+                                <option value="Ministry Programs">Ministry Programs</option>
+                                <option value="Staff Salaries">Staff Salaries</option>
+                                <option value="Insurance">Insurance</option>
+                                <option value="Technology">Technology & Equipment</option>
+                                <option value="Outreach">Community Outreach</option>
+                                <option value="Events">Special Events</option>
+                                <option value="Missions">Missions Support</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="expenseDescription">Description</label>
+                            <input type="text" id="expenseDescription" name="description" placeholder="What was this expense for?" required>
+                        </div>
+                        <button type="submit" class="btn btn-secondary">
+                            <i class="fas fa-minus"></i> Add Expense
+                        </button>
+                    </form>
+                </div>
+            </section>
+
+            <!-- Summary Section -->
+            <section class="summary-section">
+                <h2><i class="fas fa-chart-line"></i> Financial Summary</h2>
+                <div class="summary-cards">
+                    <div class="summary-card income-card">
+                        <div class="card-icon">
+                            <i class="fas fa-arrow-up"></i>
+                        </div>
+                        <div class="card-content">
+                            <h3>Total Income</h3>
+                            <p class="card-amount" id="summaryIncome">$0.00</p>
+                            <small>This Month</small>
+                        </div>
+                    </div>
+                    <div class="summary-card expense-card">
+                        <div class="card-icon">
+                            <i class="fas fa-arrow-down"></i>
+                        </div>
+                        <div class="card-content">
+                            <h3>Total Expenses</h3>
+                            <p class="card-amount" id="summaryExpenses">$0.00</p>
+                            <small>This Month</small>
+                        </div>
+                    </div>
+                    <div class="summary-card balance-card">
+                        <div class="card-icon">
+                            <i class="fas fa-balance-scale"></i>
+                        </div>
+                        <div class="card-content">
+                            <h3>Net Balance</h3>
+                            <p class="card-amount" id="summaryBalance">$0.00</p>
+                            <small>Current Balance</small>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Records Section -->
+            <section class="records-section">
+                <div class="records-header">
+                    <h2><i class="fas fa-list"></i> Financial Records</h2>
+                    <div class="filter-controls">
+                        <select id="filterType">
+                            <option value="all">All Records</option>
+                            <option value="income">Income Only</option>
+                            <option value="expense">Expenses Only</option>
+                        </select>
+                        <input type="date" id="filterDate" placeholder="Filter by date">
+                        <button class="btn btn-outline" id="clearFilters">
+                            <i class="fas fa-times"></i> Clear Filters
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="records-table-container">
+                    <table class="records-table">
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Type</th>
+                                <th>Category/Source</th>
+                                <th>Description</th>
+                                <th>Amount</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="recordsTableBody">
+                            <tr class="no-records">
+                                <td colspan="6">No records found. Start by adding income or expenses above.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Export Section -->
+            <section class="export-section">
+                <h2><i class="fas fa-download"></i> Export & Reports</h2>
+                <div class="export-buttons">
+                    <button class="btn btn-outline" id="exportCSV">
+                        <i class="fas fa-file-csv"></i> Export to CSV
+                    </button>
+                    <button class="btn btn-outline" id="printReport">
+                        <i class="fas fa-print"></i> Print Report
+                    </button>
+                    <button class="btn btn-outline" id="clearAllData">
+                        <i class="fas fa-trash"></i> Clear All Data
+                    </button>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy;  Encounter Rhema Ministries - Church Financial Management System. Built with Faith and Technology.</p>
+        </div>
+    </footer>
+
+    <!-- Confirmation Modal -->
+    <div class="modal" id="confirmModal">
+        <div class="modal-content">
+            <h3>Confirm Action</h3>
+            <p id="modalMessage">Are you sure you want to proceed?</p>
+            <div class="modal-buttons">
+                <button class="btn btn-outline" id="cancelBtn">Cancel</button>
+                <button class="btn btn-danger" id="confirmBtn">Confirm</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notification -->
+    <div class="notification" id="notification">
+        <span id="notificationMessage"></span>
+        <button id="closeNotification">&times;</button>
+    </div>
+
+    <script src="churchs.js"></script>
+</body>
+</html>
